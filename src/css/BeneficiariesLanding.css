@@ -1,0 +1,88 @@
+.bb-action {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: #f9f6ff;
+  border: 1px solid #e6e0ff;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.05s ease;
+  color: #3d1776;
+}
+
+.bb-action:hover {
+  background: #e8def8;
+  box-shadow: 0 4px 12px rgba(104, 45, 189, 0.18);
+}
+
+.bb-action:active {
+  transform: translateY(1px);
+}
+
+.bb-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bb-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: #682dbd;
+  background: #f3ecff;
+  border: 1px solid #e6dbff;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.bb-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.bb-title {
+  font-weight: 700;
+  color: #231266;
+  font-size: 16px;
+}
+
+.bb-sub {
+  font-size: 13px;
+  color: #5b5b88;
+}
+
+.bb-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bb-badge {
+  background: #ede6ff;
+  border: 1px solid #ded0ff;
+  color: #3d1776;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.bb-arrow {
+  opacity: 0.7;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.bb-action:hover .bb-arrow {
+  transform: translateX(2px);
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .bb-action { padding: 12px 14px; }
+  .bb-title { font-size: 15px; }
+}

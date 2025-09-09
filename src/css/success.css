@@ -1,0 +1,203 @@
+/* Page reset & layout */
+body {
+  margin: 0;
+  text-align: center;
+}
+
+.container {
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Background */
+  background:
+    radial-gradient(940px 940px at 110% -10%,
+      transparent 58%, rgba(255,255,255,0.12) 59%, rgba(255,255,255,0.12) 63%, transparent 64%),
+    radial-gradient(620px 620px at 98% 2%,
+      transparent 60%, rgba(255,255,255,0.09) 61%, rgba(255,255,255,0.09) 66%, transparent 67%),
+    radial-gradient(880px 880px at -12% 112%,
+      transparent 58%, rgba(255,255,255,0.12) 59%, rgba(255,255,255,0.12) 63%, transparent 64%),
+    radial-gradient(520px 520px at 2% 102%,
+      transparent 60%, rgba(255,255,255,0.09) 61%, rgba(255,255,255,0.09) 66%, transparent 67%),
+    radial-gradient(260px 260px at 70% 32%, rgba(255,255,255,0.06), transparent 70%),
+    radial-gradient(200px 200px at 35% 45%, rgba(255,255,255,0.05), transparent 75%),
+    linear-gradient(135deg, #6f2dbd 0%, #5b21b6 45%, #4c1d95 100%);
+}
+
+/* Card */
+.card {
+  position: relative;
+  background: #fff;
+  padding: 32px 48px;
+  border-radius: 22px;
+  width: 800px;
+  max-width: 90%;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 6px 32px 0 rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+/* Status bar */
+.status-bar {
+  position: absolute;
+  inset: 0 auto auto 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 15%;
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.status-bar.success { background-color: #53d18c; }
+.status-bar.failed  { background-color: #d43f44; }
+.status-bar.pending { background-color: orange; }
+
+.status-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Icon circle */
+/* .success-check {
+  background: #fff;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  font-size: 30px; /* Icon size inside the circle */
+  /* z-index: 11;
+  position: relative;
+} */ */
+
+/* Headings in status bar */
+.status {
+  text-align: center;
+  
+}
+.success-text {
+  font-weight: bold;
+  font-size: 18px;
+ color: #fff !important;
+}
+.desc {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);  /* light text */
+}
+
+/* When success */
+.status-bar.success .desc {
+  color: #e9ffe9; 
+  color: #fff !important;  /* soft greenish-white */
+}
+/* Ensure headings in status bar are white */
+.status-bar .status,
+.status-bar .success-text,
+.status-bar .desc {
+  color: #fff !important;
+}
+
+/* When failed */
+.status-bar.failed .desc {
+  color: #ffe9e9;
+  color: #fff !important;   /* soft pinkish-white */
+}
+
+/* When pending */
+.status-bar.pending .desc {
+  color: #fff8e9;
+  color: #fff !important;   /* soft orange-tinted white */
+}
+
+/* Push content below status bar */
+.top-content {
+  padding-top: 15%; /* same height as .status-bar */
+  position: relative;
+  z-index: 11;
+  color: #32105c;
+}
+
+/* Amount & recipient */
+.amount {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 24px 0 16px;
+}
+.payee-details .name {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+/* Details grid */
+.txn-details {
+  width: 100%;
+  margin: 10px 0 14px;
+}
+.txn-details .row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  margin: 8px 0;
+}
+.txn-details .label {
+  font-weight: 600;
+  color: #4a1f8e;
+}
+.txn-details .value {
+  font-weight: 700;
+  color: #32105c;
+}
+
+/* Footer actions */
+.back-home button {
+  width: 100%;
+  background: #fff;
+  color: #682dbd;
+  border: 1px solid #eaeaea;
+  font-weight: 700;
+  padding: 12px 0;
+  font-size: 16px;
+  border-radius: 16px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .card {
+    width: 98vw;
+    padding: 24px 18px;
+  }
+  .amount {
+    font-size: 28px;
+  }
+  .success-check {
+    width: 50px;
+    height: 50px;
+    font-size: 26px;
+  }
+}

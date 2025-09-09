@@ -1,0 +1,436 @@
+/* :root {
+  --bg: #f4f7fa;
+  --card: #fff;
+  --accent: #6c5ce7;
+  --muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* GLOBAL BACKGROUND */
+body {
+  margin: 0;
+  font-family: Inter, system-ui, Arial;
+  color: #111;
+
+  /* New purple NEFT-style background */
+  min-height: 100vh;
+  position: relative;
+   overflow-x: hidden; /* only hide horizontal overflow */
+  overflow-y: auto;   /* allow vertical scroll */
+  background:
+    /* TOP-RIGHT rings */
+    radial-gradient(940px 940px at 110% -10%,
+      transparent 58%, rgba(255, 255, 255, 0.12) 59%, rgba(255, 255, 255, 0.12) 63%, transparent 64%),
+    radial-gradient(620px 620px at 98% 2%,
+      transparent 60%, rgba(255, 255, 255, 0.09) 61%, rgba(255, 255, 255, 0.09) 66%, transparent 67%),
+
+    /* BOTTOM-LEFT rings */
+    radial-gradient(880px 880px at -12% 112%,
+      transparent 58%, rgba(255, 255, 255, 0.12) 59%, rgba(255, 255, 255, 0.12) 63%, transparent 64%),
+    radial-gradient(520px 520px at 2% 102%,
+      transparent 60%, rgba(255, 255, 255, 0.09) 61%, rgba(255, 255, 255, 0.09) 66%, transparent 67%),
+
+    /* Soft bubbles */
+    radial-gradient(260px 260px at 70% 32%, rgba(255, 255, 255, 0.06), transparent 70%),
+    radial-gradient(200px 200px at 35% 45%, rgba(255, 255, 255, 0.05), transparent 75%),
+
+    /* Base gradient */
+    linear-gradient(135deg, #6f2dbd 0%, #5b21b6 45%, #4c1d95 100%);
+} */
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: linear-gradient(90deg, var(--accent), #4b49b3);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.topbar .brand {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 600;
+}
+
+.main {
+  padding: 28px 40px;
+}
+
+.page h2 {
+  margin-top: 0;
+}
+
+/* Cards layout */
+.cards-row {
+  display: flex;
+  gap: 20px;
+}
+
+.card1 {
+  background: rgba(255, 255, 255, 0.85); /* Transparent glass */
+  backdrop-filter: blur(8px);
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(28, 46, 78, 0.06);
+}
+
+.cards-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.add-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--accent);
+  font-size: 18px;
+  cursor: pointer;
+  border: 2px dashed rgba(108, 92, 231, 0.25);
+  min-width: 220px;
+  min-height: 140px;
+  border-radius: 12px;
+}
+
+.plus {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+/* Bill card */
+.bill-card1 {
+  width: 320px;
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9); /* Transparent white */
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(34, 60, 80, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  text-align: left;
+}
+
+/* .amount {
+  color: var(--accent);
+  font-weight: 700;
+  margin-left: 8px;
+  font-size: 16;
+} */
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn.green {
+  background: #2f855a;
+  color: #fff;
+}
+
+.btn.orange {
+  background: #f59e0b;
+  color: #fff;
+}
+
+.btn.red {
+  background: #ef4444;
+  color: #fff;
+}
+
+.btn.outline {
+  background: transparent;
+  border: 1px solid #ddd;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 18px;
+  border-radius: 10px;
+  width: 420px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.modal input,
+.modal select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  border-radius: 6px;
+  border: 1px solid #e6eef8;
+}
+
+/* Reminders */
+.reminder-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+/* Calendar */
+.react-calendar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.react-calendar__tile--now {
+  background: rgba(108, 92, 231, 0.08);
+  border-radius: 8px;
+}
+
+/* .dot {
+  height: 8px;
+  width: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+  margin-top: 6px;
+  margin-left: auto;
+  margin-right: auto;
+} */
+
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cards-row {
+    flex-direction: column;
+  }
+  .bill-card {
+    width: 100%;
+  }
+}
+
+/* ===== TABLES ===== */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.table th {
+  background: linear-gradient(135deg, #6f2dbd, #4c1d95);
+  color: #fff;
+  text-align: left;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.table tr:nth-child(even) td {
+  background: rgba(108, 92, 231, 0.05);
+}
+
+.table tr:hover td {
+  background: rgba(108, 92, 231, 0.1);
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(108, 92, 231, 0.4);
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  font-weight: 500;
+  color: #4c1d95;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  background: rgba(108, 92, 231, 0.15);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #6f2dbd, #4c1d95);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+
+/* Force Reminders to behave when embedded in Dashboard right card */
+.reminders-embed .reminders-page {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;            /* kill center alignment */
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.reminders-embed .reminder-input input {
+  width: 100%;
+}
+
+/* keep list scrollable within the card area */
+.reminders-embed .reminders-list {
+  max-height: 240px;
+  overflow: auto;
+}
+/* Carousel for payments */
+.cards-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-snap-type: x mandatory;
+}
+
+.cards-carousel::-webkit-scrollbar {
+  height: 8px;
+}
+.cards-carousel::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+/* Compact bill cards */
+.bill-card {
+  flex: 0 0 220px;   /* smaller fixed width */
+  scroll-snap-align: start;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bill-card h3 {
+  font-size: 15px;
+  margin: 0 0 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.bill-card .amount {
+  color: #6d28d9;
+  font-weight: 600;
+}
+
+.btn-pay {
+  margin-top: auto;
+  align-self: flex-start;
+  background: #22c55e;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-pay:hover {
+  background: #16a34a;
+}
+.kpi-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.kpi-card {
+  flex: 1 1 200px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 2px solid #6d28d9;
+}
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #6d28d9; /* purple */
+}
+
+.kpi-label {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #374151; /* gray-700 */
+}

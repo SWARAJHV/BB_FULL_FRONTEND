@@ -1,0 +1,145 @@
+/* Filters Section */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  background: #fff;
+  z-index: 10;
+}
+
+/* Inputs */
+.filters input,
+.filters select {
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 120px;
+}
+
+.date-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.date-label input {
+  padding: 4px 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Action Buttons */
+.clear-btn,
+.export-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px; /* pill */
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clear-btn {
+  background: #ef4444;
+  color: #fff;
+}
+.clear-btn:hover {
+  background: #dc2626;
+}
+
+.export-btn {
+  background: #2563eb;
+  color: #fff;
+}
+.export-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Table Container */
+.table-container {
+  height: calc(100vh - 250px); /* Adjust to fill page */
+  overflow-y: auto;
+  margin-top: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* Table Base */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* ✅ Sticky Header */
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: #6d28d9; /* purple theme */
+  color: #fff;
+  font-weight: 600;
+  z-index: 20; /* keep above rows */
+}
+
+/* ✅ Zebra Rows */
+.table tbody tr.even {
+  background: #fafafa;
+}
+.table tbody tr.odd {
+  background: #fff;
+}
+.table tbody tr:hover {
+  background: #f3e8ff; /* light purple hover */
+}
+/* Sticky Table Header */
+.table-container {
+  height: calc(100vh - 250px);
+  overflow-y: auto;
+  margin-top: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  position: relative;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: #6d28d9; /* purple */
+  color: #fff;
+  font-weight: 600;
+  z-index: 20;
+}
+
+/* Zebra Rows */
+.table tbody tr.even {
+  background: #fafafa;
+}
+.table tbody tr.odd {
+  background: #fff;
+}
+.table tbody tr:hover {
+  background: #f3e8ff; /* light purple */
+}

@@ -1,0 +1,109 @@
+/* Top bar */
+.tp-topbar {
+  height: 56px;
+  background: #ffffff;               /* white */
+  border-bottom: 2px solid #ede9fe;  /* light purple border */
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px;
+  position: sticky; top: 0; z-index: 50;
+}
+
+.tp-top-left { display: flex; gap: 10px; }
+.tp-top-right { display: flex; align-items: center; gap: 10px; }
+
+.tp-tab {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #6d28d9;
+  font-weight: 600;
+}
+
+.tp-tab:hover { background: #f5f3ff; }  /* very light purple */
+
+/* Active tab styles */
+.tp-tab.active {
+  background: transparent !important;      /* 👈 remove background */
+  color: #6d28d9;          /* keep purple text */
+  font-weight: 700;        /* make it a bit bolder if you like */
+}
+
+.tp-tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 12px;
+  right: 12px;
+  height: 3px;
+  background: #6d28d9;     /* purple underline */
+  border-radius: 2px;
+}
+
+.tp-btn {
+  background: #6d28d9; color: #fff;
+  padding: 8px 12px; border: none; border-radius: 10px; cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+}
+.tp-btn:hover { background: #7c3aed; }
+
+.tp-user { font-size: 14px; opacity: .8; margin-right: 6px; }
+
+/* Mode badge */
+.tp-mode {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tp-mode.admin {
+  background: #7c3aed;   /* purple-600 */
+  color: #fff;
+}
+
+.tp-mode.user {
+  background: #ede9fe;   /* light purple */
+  color: #6d28d9;        /* purple text */
+}
+/* Reward points badge */
+.tp-points {
+  background: #ede9fe;       /* light purple */
+  color: #6d28d9;            /* purple text */
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+/* Base tab */
+.tp-tab {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #6d28d9;            /* purple text */
+  font-weight: 600;
+}
+.tp-tab:hover { background: #f5f3ff; }
+
+/* Active tab: subtle pill + purple underline bar */
+.tp-tab.active {
+  background: #ede9fe;       /* light purple pill */
+  color: #6d28d9;
+}
+.tp-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 10px; right: 10px; bottom: -6px;
+  height: 3px;
+  background: #6d28d9;       /* purple highlight bar */
+  border-radius: 3px;
+}
+
+/* (existing) mode badge colors */
+.tp-mode.admin { background: #7c3aed; color: #fff; }
+.tp-mode.user  { background: #ede9fe; color: #6d28d9; }

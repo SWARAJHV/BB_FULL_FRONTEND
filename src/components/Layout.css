@@ -1,0 +1,8 @@
+.tp-shell { display: flex; min-height: 100vh; }
+.tp-main  { flex: 1; display: flex; flex-direction: column; }
+
+.tp-content {
+  padding: 20px;
+  background: #f8fafc;                    /* slate-50 */
+  min-height: calc(100vh - 56px);         /* subtract topbar height */
+}

@@ -1,0 +1,110 @@
+.reminders-page {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+.reminder-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.reminder-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.reminder-input button {
+  padding: 10px 20px;
+  background: #673ab7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.reminders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reminder-card {
+  background: white;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.reminder-message {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.reminder-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reminder-date {
+  font-size: 14px;
+  color: #666;
+}
+
+.delete-btn {
+  background: #e53935;
+  border: none;
+  color: white;
+  font-size: 16px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.delete-btn:hover {
+  background: #c62828;
+}
+/* --- Embedded mode: when Reminders is placed under the calendar --- */
+.reminders-page.embedded {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.reminders-page.embedded h2 {
+  margin: 0 0 8px 0 !important;
+  font-size: 16px !important;
+}
+
+.reminders-page.embedded .reminder-input {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+.reminders-page.embedded .reminder-input input {
+  flex: 1 1 auto !important;
+  width: auto !important;
+}
+
+.reminders-page.embedded .reminders-list {
+  max-height: 240px;
+  overflow: auto;
+  margin-top: 8px;
+}
+
+/* kill any floats/row layouts that might push it beside the calendar */
+.reminders-page.embedded, 
+.reminders-page.embedded * {
+  float: none !important;
+  position: static !important;
+}

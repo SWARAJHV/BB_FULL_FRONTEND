@@ -1,0 +1,19 @@
+.calendar-marker1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10px;
+}
+
+.calendar-marker1 .dot {
+  width: 6px;
+  height: 6px;
+  background-color: red;
+  border-radius: 50%;
+  margin-bottom: 2px;
+}
+
+.calendar-marker1 .amount {
+  font-size: 9px;
+  color: red;
+}

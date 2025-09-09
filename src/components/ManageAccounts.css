@@ -1,0 +1,167 @@
+.page-container {
+  padding: 20px;
+}
+
+.accounts-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.account-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  padding: 18px;
+  width: 320px;
+  border: 2px solid #6d28d9;
+}
+
+.account-card h3 {
+  margin: 0 0 10px;
+  color: #6d28d9;
+}
+
+.upi-section ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.upi-section li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+
+.btn-small {
+  margin-left: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-small:hover {
+  opacity: 0.9;
+}
+
+.btn-save {
+  background: #6d28d9;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  background: #f3f4f6;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-danger {
+  background: #ef4444;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 400px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal h3 {
+  margin-top: 0;
+  color: #6d28d9;
+}
+
+.modal input {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between; /* h2 left, buttons right */
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px; /* spacing between the two buttons */
+}
+
+.add-btn {
+  background: #6d28d9;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.add-btn:hover {
+  background: #5b21b6;
+}
+
+
+/* Make UPI ID text bold + pointer */
+.upi-item {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.upi-item:hover {
+  color: #6d28d9;
+  text-decoration: underline;
+}
+
+/* Smooth modal animation */
+.modal-animate {
+  transform: scale(0.9);
+  opacity: 0;
+  animation: fadeInScale 0.25s ease forwards;
+}
+
+@keyframes fadeInScale {
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

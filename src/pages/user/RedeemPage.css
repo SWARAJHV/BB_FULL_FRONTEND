@@ -1,0 +1,44 @@
+/* Add top spacing for fixed header */
+.redeem-page {
+  padding-top: 88px;
+}
+
+/* --- Balance Card / Hero Section --- */
+.redeem-hero {
+  background-color: var(--purple-main);
+  padding: 4rem 1rem 6rem; 
+  margin-bottom: 2rem;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  margin-top: 0;
+}
+
+.redeem-title {
+  position: absolute;            
+  top: 24px;               
+  left: 50%;
+  transform: translateX(-50%);   
+  color: #fff;
+  margin: 0;
+  z-index: 2;                    
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.balance-card {
+  max-width: 450px;
+  margin:3rem auto 0 auto;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ... keep all your other CSS rules as they are ... */

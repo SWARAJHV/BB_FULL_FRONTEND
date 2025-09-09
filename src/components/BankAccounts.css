@@ -1,0 +1,208 @@
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.account-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .06);
+  padding: 16px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.account-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+}
+
+.account-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.account-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #6d28d9;
+}
+
+.account-type {
+  background: #ede9fe;
+  color: #6d28d9;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.account-body p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #374151; /* gray-700 */
+}
+/* === Bank Accounts glossy cards (carousel) === */
+.ba-carousel-wrap {
+  position: relative;
+  margin-top: 8px;
+}
+
+.ba-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 6px 8px 14px;
+}
+
+.ba-carousel::-webkit-scrollbar { height: 8px; }
+.ba-carousel::-webkit-scrollbar-thumb {
+  background: #e9d5ff; border-radius: 8px;
+}
+
+.ba-card {
+  flex: 0 0 320px;                 /* card width */
+  height: 150px;
+  border-radius: 16px;
+  background:
+    radial-gradient(110% 120% at 10% 10%, #ffffff 0%, #eef2ff 30%, #f5f3ff 60%, #ffffff 100%);
+  box-shadow: 0 8px 22px rgba(109, 40, 217, 0.08);
+  padding: 14px;
+  position: relative;
+  scroll-snap-align: start;
+  border: 1px solid #f1effe;
+}
+
+.ba-card-top {
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.ba-title {
+  font-weight: 600;
+  color: #111827;
+}
+
+.ba-chevron {
+  color: #6b7280;                   /* gray-500 */
+  font-size: 20px;
+  line-height: 1;
+}
+
+.ba-sub {
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 12px;
+  letter-spacing: .3px;
+}
+
+.ba-meta {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ba-star {
+  color: #f59e0b;                   /* amber-500 */
+  font-size: 20px;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.04));
+  cursor: pointer;
+}
+
+.ba-pill {
+  background: #93c5fd;              /* sky-300 */
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Small info lines above the progress bar */
+.ba-lines {
+  position: absolute;
+  left: 14px; right: 14px; bottom: 56px;
+  display: grid; grid-template-columns: 1fr;
+  row-gap: 4px;
+  font-size: 12px;
+  color: #1f2937;
+}
+
+.ba-lines strong { color: #111827; }
+
+/* Progress (green strip at bottom) */
+.ba-progress {
+  position: absolute;
+  left: 12px; right: 12px; bottom: 12px;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bank-accounts-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: nowrap;   /* keeps them on one line */
+}
+
+.bank-account-box {
+  flex: 0 0 45%;       /* each takes ~45% of row (2 per row) */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 12px 16px;
+}
+
+.bank-account-box h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.bank-account-box p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.eye-btn {
+  margin-left: 6px;
+  background: none;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.ba-progress-fill {
+  height: 100%;
+  background: #16a34a;             /* green-600 */
+  width: 40%;
+}
+
+/* Nav arrows under/over the row */
+.ba-nav {
+  position: absolute;
+  bottom: -8px;                     /* sits just under the cards */
+  left: 50%;
+  transform: translateX(-120%);     /* initial aligns left chevron left of center */
+  width: 30px; height: 30px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #6b7280;
+  cursor: pointer;
+  display: grid; place-items: center;
+}
+
+.ba-nav.right {
+  transform: translateX(20%);       /* right chevron right of center */
+}
+
+.ba-nav:hover { background: #f9fafb; }

@@ -1,0 +1,176 @@
+/* .user-app {
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--user-bg-light);
+}
+
+.user-content {
+  padding: 20px;
+}
+
+.user-app .dashboard {
+  text-align: center;
+}
+
+.user-app .card-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.user-app .card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  flex: 1 1 300px;
+  font-size: 1.3rem;
+  min-height: 180px;
+  max-width: 350px;
+  transition: transform 0.2s ease;
+}
+
+.user-app .card:hover {
+  transform: translateY(-5px);
+}
+
+.user-app .card h3 {
+  color: var(--user-purple-main);
+}
+
+.user-app .card p {
+  color: #555;
+}
+
+.user-app .btn {
+  display: inline-block;
+  background: var(--user-purple-main);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-top: 10px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.user-app .btn:hover {
+  background: var(--user-purple-light);
+  transform: translateY(-2px);
+}
+
+.user-app .intro-text {
+  max-width: 600px;
+  margin: 10px auto 20px;
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.5;
+  text-align: center;
+} */
+/* ===========================
+   src/apps/user/UserApp.css
+   =========================== */
+
+/* Theme tokens */
+:root {
+  --user-purple-main: #6a0dad;
+  --user-purple-light: #a855f7;
+  --user-bg-light: #faf7ff;
+
+  --user-text-primary: #1f2937;
+  --user-text-secondary: #6b7280;
+  --user-white: #ffffff;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md: 0 8px 24px rgba(0,0,0,.10);
+  --shadow-lg: 0 18px 48px rgba(0,0,0,.16);
+}
+
+/* Shell: sidebar + content */
+.user-app {
+  display: flex;
+  min-height: 100vh;
+  background: var(--user-bg-light);
+  position: relative;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Fixed full-height gradient rail behind the sidebar */
+.user-app::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: 248px;
+  background: linear-gradient(180deg, var(--user-purple-main), var(--user-purple-light));
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Right content column */
+.user-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 32px);
+  overflow-x: hidden;
+}
+
+/* Center typical page containers */
+.user-content > .dashboard,
+.user-content > .page,
+.user-content > .container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Shared card styles (optional, keep if you use them globally) */
+.user-app .card-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+.user-app .card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.1);
+  padding: 40px;
+  flex: 1 1 300px;
+  font-size: 1.3rem;
+  min-height: 180px;
+  max-width: 350px;
+  transition: transform .2s ease;
+}
+.user-app .card:hover { transform: translateY(-5px); }
+.user-app .card h3 { color: var(--user-purple-main); }
+.user-app .card p  { color: #555; }
+.user-app .btn {
+  display: inline-block;
+  background: var(--user-purple-main);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-top: 10px;
+  border: none;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.user-app .btn:hover { background: var(--user-purple-light); transform: translateY(-2px); }
+.user-app .intro-text {
+  max-width: 600px; margin: 10px auto 20px;
+  font-size: 1rem; color: #555; line-height: 1.5; text-align: center;
+}
+
+/* Responsive: collapse to top bar */
+@media (max-width: 900px) {
+  .user-app { flex-direction: column; }
+  .user-app::before { display: none; } /* hide fixed rail on mobile */
+}
